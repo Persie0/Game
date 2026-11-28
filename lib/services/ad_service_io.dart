@@ -8,6 +8,11 @@ import 'ad_service_contract.dart';
 
 AdService createAdService() => _MobileAdService();
 
+// Request contextual-only ads on iOS; Android keeps its existing consent policy.
+AdRequest _platformAdRequest() => Platform.isIOS
+    ? const AdRequest(nonPersonalizedAds: true)
+    : const AdRequest();
+
 class _MobileAdService implements AdService {
   static const _androidBanner = String.fromEnvironment('ADMOB_BANNER_ANDROID');
   static const _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
@@ -135,7 +140,7 @@ class _MobileAdService implements AdService {
     try {
       await RewardedAd.load(
         adUnitId: _rewardedId,
-        request: const AdRequest(),
+        request: _platformAdRequest(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (ad) {
             loadedAd = ad;
@@ -193,7 +198,7 @@ class _MobileAdService implements AdService {
     try {
       await InterstitialAd.load(
         adUnitId: _interstitialId,
-        request: const AdRequest(),
+        request: _platformAdRequest(),
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (ad) {
             loadedAd = ad;
@@ -266,7 +271,7 @@ class _BannerSlotState extends State<_BannerSlot> {
           }
         },
       ),
-      request: const AdRequest(),
+      request: _platformAdRequest(),
     )..load();
   }
 
