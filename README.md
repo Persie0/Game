@@ -24,7 +24,8 @@ Museum Heist is a production-oriented, cross-platform Queens-style logic game bu
 ## Run
 
 ```bash
-flutter create . --platforms=android,ios,web,windows,macos,linux
+flutter create . --platforms=android,ios,web,windows,macos,linux --no-pub
+dart tool/configure_platforms.dart
 flutter pub get
 flutter test
 flutter run

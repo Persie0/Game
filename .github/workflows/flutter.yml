@@ -13,7 +13,9 @@ jobs:
           channel: stable
           cache: true
       - name: Generate platform runners
-        run: flutter create . --platforms=android,ios,web,windows,macos,linux
+        run: |
+          flutter create . --platforms=android,ios,web,windows,macos,linux --no-pub
+          dart tool/configure_platforms.dart
       - run: flutter pub get
       - name: Format source
         run: dart format lib test
